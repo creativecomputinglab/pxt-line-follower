@@ -1,23 +1,16 @@
 {
-    "name": "pxt-line follower extension",
-    "version": "0.0.1",
-    "description": "",
+    "name": "line-follower",
+    "version": "1.0.0",
+    "description": "Grove Line Finder für den Calliope mini",
     "dependencies": {
-        "core": "*",
-        "radio": "*"
+        "core": "*"
     },
     "files": [
-        "main.blocks",
-        "main.ts",
         "README.md",
-        "main.py",
         "custom.ts"
     ],
-    "testFiles": [
-        "test.ts"
-    ],
     "supportedTargets": [
-        "microbit"
+        "calliope"
     ],
-    "preferredEditor": "tsprj"
+    "public": true
 }
