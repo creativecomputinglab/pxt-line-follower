@@ -1,56 +1,36 @@
 /**
- * Functions are mapped to blocks using various macros
- * in comments starting with %. The most important macro
- * is "block", and it specifies that a block should be
- * generated for an **exported** function.
+ * Grove Line Finder (digitaler Ausgang: HIGH = schwarz, LOW = weiß)
  */
+//% weight=100 color=#1e90ff icon="\uf1b9" block="Linienfolger"
+namespace lineFollower {
 
-
-
-//% color="#AA278D" weight=100
-//% groups="['Line follow', 'Sensing']"
-namespace linefollowsensor {
-   
-    //% block
-    //% weight=100
-    //% group="Line follow"
-    export function linesensor(): number {
-       
-         if (pins.digitalReadPin(DigitalPin.P15) == 1 && pins.digitalReadPin(DigitalPin.P8) == 1) {
-        return 0;
-    } else if (pins.digitalReadPin(DigitalPin.P15) == 1 && pins.digitalReadPin(DigitalPin.P8) == 0){
-        return 1;
-    } else if (pins.digitalReadPin(DigitalPin.P15) == 0 && pins.digitalReadPin(DigitalPin.P8) == 1){
-        return 2;
-    } else {
-        return 3;
-
-    }
+    export enum LineColor {
+        //% block="schwarz"
+        Black = 1,
+        //% block="weiß"
+        White = 0
     }
 
-//% block
-//% weight=70
-//% group="Sensing"
-    export function leftlinesensor(): number {
-         if (pins.digitalReadPin(DigitalPin.P16) == 1) {
-        return 1;
-    } else {
-        return 0;
+    /**
+     * Gibt wahr zurück, wenn der Sensor die gewählte Farbe erkennt.
+     * @param pin Pin, an dem der Sensor hängt, eg: DigitalPin.C16
+     * @param color Farbe, die erkannt werden soll
+     */
+    //% blockId=linefollower_detect
+    //% block="Sensor an %pin erkennt %color"
+    //% pin.defl=DigitalPin.C16
+    export function detects(pin: DigitalPin, color: LineColor): boolean {
+        return pins.digitalReadPin(pin) == color;
     }
 
+    /**
+     * Liest den rohen Wert des Sensors (1 = schwarz, 0 = weiß).
+     * @param pin Pin, an dem der Sensor hängt, eg: DigitalPin.C16
+     */
+    //% blockId=linefollower_read
+    //% block="Linienwert an %pin"
+    //% pin.defl=DigitalPin.C16
+    export function readValue(pin: DigitalPin): number {
+        return pins.digitalReadPin(pin);
     }
-
-//% block
-//% weight=50
-//% group="Sensing"
-    export function rightlinesensor(): number {
-         if (pins.digitalReadPin(DigitalPin.P16) == 1) {
-        return 1;
-    } else {
-        return 0;
-    }
-
-    }
- 
-    }
-
+}
