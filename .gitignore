@@ -1,11 +1,16 @@
-# MakeCode
+# MakeCode: Build-Ausgaben und installierte Pakete
 built
 node_modules
 yotta_modules
 yotta_targets
 pxt_modules
-_site
 *.db
 *.tgz
 .header.json
 .simstate.json
+
+# GitHub Pages (Jekyll)
+_site
+
+# macOS
+.DS_Store
