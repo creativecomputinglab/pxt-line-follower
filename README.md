@@ -35,19 +35,33 @@ Danach erscheint in der Werkzeugleiste die Kategorie **Linienfolger**.
 
 ### Sensor erkennt Farbe
 
-```blocks
+![Block: wenn Sensor an C16 erkennt schwarz dann zeige Symbol](assets/block-erkennt.png)
+
+<details>
+<summary>Als JavaScript anzeigen</summary>
+
+```typescript
 if (lineFollower.detects(DigitalPin.C16, lineFollower.LineColor.Black)) {
     basic.showIcon(IconNames.Yes)
 }
 ```
 
+</details>
+
 Gibt `wahr` zurück, wenn der Sensor am gewählten Pin die gewählte Farbe (**schwarz** oder **weiß**) erkennt.
 
 ### Linienwert
 
-```blocks
+![Block: zeige Zahl Linienwert an C16](assets/block-linienwert.png)
+
+<details>
+<summary>Als JavaScript anzeigen</summary>
+
+```typescript
 basic.showNumber(lineFollower.readValue(DigitalPin.C16))
 ```
+
+</details>
 
 Liefert den Rohwert des Sensors: `1` für schwarz, `0` für weiß.
 
@@ -55,7 +69,12 @@ Liefert den Rohwert des Sensors: `1` für schwarz, `0` für weiß.
 
 Zeigt ein Häkchen, solange der Sensor über einer schwarzen Linie steht, sonst ein Kreuz:
 
-```blocks
+![Beispiel: dauerhaft wenn Sensor an C16 erkennt schwarz dann Häkchen, sonst Kreuz](assets/beispiel.png)
+
+<details>
+<summary>Als JavaScript anzeigen</summary>
+
+```typescript
 basic.forever(function () {
     if (lineFollower.detects(DigitalPin.C16, lineFollower.LineColor.Black)) {
         basic.showIcon(IconNames.Yes)
@@ -64,6 +83,8 @@ basic.forever(function () {
     }
 })
 ```
+
+</details>
 
 ## Dieses Projekt bearbeiten ![Build-Status](https://github.com/creativecomputinglab/pxt-line-follower-extension/workflows/MakeCode/badge.svg)
 
@@ -75,10 +96,9 @@ So bearbeitest du dieses Repository in MakeCode:
 
 ## Blockvorschau
 
-Dieses Bild zeigt den Blockcode des letzten Commits im Master-Branch.
-Es kann ein paar Minuten dauern, bis das Bild aktualisiert wird.
+Dieses Bild zeigt das Beispielprogramm in der Blockansicht des Calliope-Editors.
 
-![Eine Ansicht der Blöcke](https://github.com/creativecomputinglab/pxt-line-follower-extension/raw/master/.github/makecode/blocks.png)
+![Blockvorschau des Beispielprogramms](https://github.com/creativecomputinglab/pxt-line-follower-extension/raw/master/.github/makecode/blocks.png)
 
 ## Lizenz
 
