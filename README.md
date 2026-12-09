@@ -1,31 +1,90 @@
+# Linienfolger für den Calliope mini V3
 
-> Open this page at [https://enjoyneerhk.github.io/line-follower-extension/](https://enjoyneerhk.github.io/line-follower-extension/)
+> Diese Seite online öffnen: [https://creativecomputinglab.github.io/pxt-line-follower-extension/](https://creativecomputinglab.github.io/pxt-line-follower-extension/)
 
-## Use as Extension
+MakeCode-Erweiterung für den **Grove Line Finder** (Linienfolger-Sensor) am **Calliope mini V3**.
+Der Sensor erkennt, ob er über einer schwarzen Linie oder über weißem Untergrund steht –
+ideal für Roboter, die einer Linie folgen sollen.
 
-This repository can be added as an **extension** in MakeCode.
+## Anschluss
 
-* open [https://makecode.microbit.org/](https://makecode.microbit.org/)
-* click on **New Project**
-* click on **Extensions** under the gearwheel menu
-* search for **https://github.com/enjoyneerhk/line-follower-extension** and import
+Schließe den Grove Line Finder mit einem Grove-Kabel an den **rechten Grove-Anschluss A1** des
+Calliope mini V3 an. Das Signal liegt dann an **Pin C16** – das ist auch die Voreinstellung in
+allen Blöcken.
 
-## Edit this project ![Build status badge](https://github.com/enjoyneerhk/line-follower-extension/workflows/MakeCode/badge.svg)
+| Sensor erkennt | Wert |
+| -------------- | ---- |
+| schwarz        | 1    |
+| weiß           | 0    |
 
-To edit this repository in MakeCode.
+Tipp: Die Empfindlichkeit lässt sich mit dem kleinen Drehpotentiometer auf dem Sensor einstellen.
+Der Sensor sollte etwa 1–2 cm über dem Boden sein.
 
-* open [https://makecode.microbit.org/](https://makecode.microbit.org/)
-* click on **Import** then click on **Import URL**
-* paste **https://github.com/enjoyneerhk/line-follower-extension** and click import
+## Als Erweiterung verwenden
 
-## Blocks preview
+Dieses Repository kann in MakeCode als **Erweiterung** hinzugefügt werden.
 
-This image shows the blocks code from the last commit in master.
-This image may take a few minutes to refresh.
+* öffne [https://makecode.calliope.cc/](https://makecode.calliope.cc/)
+* klicke auf **Neues Projekt**
+* klicke im Zahnrad-Menü auf **Erweiterungen**
+* suche nach **https://github.com/creativecomputinglab/pxt-line-follower-extension** und importiere sie
 
-![A rendered view of the blocks](https://github.com/enjoyneerhk/line-follower-extension/raw/master/.github/makecode/blocks.png)
+Danach erscheint in der Werkzeugleiste die Kategorie **Linienfolger**.
 
-#### Metadata (used for search, rendering)
+## Blöcke
 
-* for PXT/microbit
+### Sensor erkennt Farbe
+
+```blocks
+if (lineFollower.detects(DigitalPin.C16, lineFollower.LineColor.Black)) {
+    basic.showIcon(IconNames.Yes)
+}
+```
+
+Gibt `wahr` zurück, wenn der Sensor am gewählten Pin die gewählte Farbe (**schwarz** oder **weiß**) erkennt.
+
+### Linienwert
+
+```blocks
+basic.showNumber(lineFollower.readValue(DigitalPin.C16))
+```
+
+Liefert den Rohwert des Sensors: `1` für schwarz, `0` für weiß.
+
+## Beispiel
+
+Zeigt ein Häkchen, solange der Sensor über einer schwarzen Linie steht, sonst ein Kreuz:
+
+```blocks
+basic.forever(function () {
+    if (lineFollower.detects(DigitalPin.C16, lineFollower.LineColor.Black)) {
+        basic.showIcon(IconNames.Yes)
+    } else {
+        basic.showIcon(IconNames.No)
+    }
+})
+```
+
+## Dieses Projekt bearbeiten ![Build-Status](https://github.com/creativecomputinglab/pxt-line-follower-extension/workflows/MakeCode/badge.svg)
+
+So bearbeitest du dieses Repository in MakeCode:
+
+* öffne [https://makecode.calliope.cc/](https://makecode.calliope.cc/)
+* klicke auf **Importieren** und dann auf **URL importieren**
+* füge **https://github.com/creativecomputinglab/pxt-line-follower-extension** ein und klicke auf Importieren
+
+## Blockvorschau
+
+Dieses Bild zeigt den Blockcode des letzten Commits im Master-Branch.
+Es kann ein paar Minuten dauern, bis das Bild aktualisiert wird.
+
+![Eine Ansicht der Blöcke](https://github.com/creativecomputinglab/pxt-line-follower-extension/raw/master/.github/makecode/blocks.png)
+
+## Lizenz
+
+MIT
+
+#### Metadaten (für Suche und Darstellung)
+
+* für PXT/calliopemini
 <script src="https://makecode.com/gh-pages-embed.js"></script><script>makeCodeRender("{{ site.makecode.home_url }}", "{{ site.github.owner_name }}/{{ site.github.repository_name }}");</script>

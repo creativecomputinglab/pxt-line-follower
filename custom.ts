@@ -1,5 +1,7 @@
 /**
- * Grove Line Finder (digitaler Ausgang: HIGH = schwarz, LOW = weiß)
+ * Grove Line Finder für den Calliope mini V3
+ * (digitaler Ausgang: HIGH = schwarz, LOW = weiß).
+ * Anschluss am Grove-Port A1 des Calliope mini V3 → Signal an Pin C16.
  */
 //% weight=100 color=#1e90ff icon="\uf1b9" block="Linienfolger"
 namespace lineFollower {
